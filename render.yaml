@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: cloudflare-scraping-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: CF_BROWSERS
+        value: "1"
+      - key: CF_HEADLESS
+        value: "true"
+      - key: CF_BROWSER_NO_SANDBOX
+        value: "true"
+      - key: CF_CACHE_ENABLED
+        value: "false"
+      - key: CF_MAX_SESSIONS
+        value: "8"
+      - key: CF_FETCH_MAX_BYTES
+        value: "10485760"
