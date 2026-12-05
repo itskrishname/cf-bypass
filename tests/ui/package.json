@@ -1,0 +1,10 @@
+{
+  "name": "krishna-playground-ui-checks",
+  "private": true,
+  "scripts": {
+    "test": "node playground.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1"
+  }
+}
